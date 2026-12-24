@@ -431,7 +431,7 @@
 
     const glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 62);
 
-    glow.addColorStop(0, z.stable ? "#76d7c455" : "#e7c98c22");
+    glow.addColorStop(0, z.stable ? "#76d7c488" : "#e7c98c22");
     glow.addColorStop(1, "transparent");
 
     ctx.fillStyle = glow;
