@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G1509 — Kaleido Pyrometer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><p class="eyebrow">GLASSWORKS / THERMAL DIVISION</p><h1>KALEIDO <span>PYROMETER</span></h1></div>
+      </div>
+      <div class="top-meta"><span class="live-dot"></span> SYSTEM ONLINE <b id="levelTag">LEVEL 01</b></div>
+    </header>
+
+    <section class="game-shell">
+      <div class="game-heading">
+        <div><p class="eyebrow" id="stageEyebrow">GUIDED CALIBRATION</p><h2 id="stageTitle">The Quiet Rose</h2></div>
+        <div class="objective">ALIGN THE SHARDS <span>◆</span> STABILIZE EVERY KILN</div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="1000" height="610" aria-label="Kaleido Pyrometer game area"></canvas>
+        <div class="canvas-hint" id="canvasHint">Select a shard, then rotate it to match its kiln.</div>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="overlay-icon" id="overlayIcon">✧</div>
+            <p class="eyebrow" id="overlayEyebrow">A GLASSWORKS SIMULATION</p>
+            <h2 id="overlayTitle">Kaleido Pyrometer</h2>
+            <p id="overlayText">Tune the symmetry-shards to regulate each kiln zone. Keep the fragile cores cool and the rose window in balance.</p>
+            <button id="overlayButton" class="primary-btn">BEGIN CALIBRATION <span>→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-cell">
+          <span class="hud-label">CORE TEMPERATURE</span>
+          <div class="meter"><div class="meter-fill" id="heatFill"></div></div>
+          <strong id="heatValue">24%</strong>
+        </div>
+        <div class="hud-cell center-cell">
+          <span class="hud-label">KILN ZONES</span>
+          <strong id="zoneValue">0 / 3 STABLE</strong>
+          <div class="zone-dots" id="zoneDots"><i></i><i></i><i></i></div>
+        </div>
+        <div class="hud-cell right-cell">
+          <span class="hud-label">SYMMETRY AXIS</span>
+          <strong id="axisValue">ALIGNED</strong>
+          <span class="hud-sub" id="sentryValue">SENTRIES: DORMANT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div class="instructions">
+        <p class="eyebrow">FIELD NOTES</p>
+        <h3>How to calibrate</h3>
+        <p id="instructionText">Click a colored shard to select it. Press <b>A</b> or <b>D</b> (or use the rotate buttons) to turn it. Match the shard's bright edge with the matching kiln marker.</p>
+      </div>
+      <div class="controls">
+        <button id="rotateLeft" class="control-btn" aria-label="Rotate counterclockwise">↶ <span>ROTATE LEFT</span></button>
+        <button id="rotateRight" class="control-btn" aria-label="Rotate clockwise">↷ <span>ROTATE RIGHT</span></button>
+        <button id="restartBtn" class="control-btn muted">↻ <span>RESTART</span></button>
+      </div>
+    </section>
+    <footer><span>G1509 / KALEIDO PYROMETER</span><span>STAINED-GLASS ROSE WINDOW • 2D SIMULATION</span><span>BUILD 1.0</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
