@@ -315,7 +315,7 @@
 
     $("heatFill").style.width = pct + "%";
     $("heatFill").style.background =
-      pct > 78 ? "#ee777c" : pct > 58 ? "#e7c98c" : "#76d7c4";
+      pct > 78 ? "#ff525f" : pct > 58 ? "#f0b45f" : "#76d7c4";
 
     $("heatValue").textContent = Math.round(pct) + "%";
 
