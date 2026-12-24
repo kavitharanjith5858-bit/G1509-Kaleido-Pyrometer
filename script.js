@@ -622,6 +622,11 @@
     ctx.textAlign = "left";
 
     drawSoundButton();
+    ctx.fillStyle = "#8294a3";
+    ctx.font = "9px DM Mono";
+    ctx.textAlign = "right";
+    ctx.fillText("KALEIDO PYROMETER • V1.0", 970, 590);
+    ctx.textAlign = "left";
   }
 
   function tick(ts) {
