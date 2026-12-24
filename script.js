@@ -264,6 +264,12 @@
   function win() {
     state.active = false;
     state.won = true;
+    const completionTime = Math.floor(state.elapsed);
+    const minutes = Math.floor(completionTime / 60);
+    const seconds = completionTime % 60;
+
+    $("canvasHint").textContent =
+    `Completed in ${minutes}m ${seconds}s!`;
 
     playSuccessSound();
 
