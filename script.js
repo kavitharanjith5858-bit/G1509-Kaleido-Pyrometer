@@ -174,7 +174,8 @@
     cloneLevel(index);
     state.active = true;
     $("overlay").classList.add("hidden");
-    playGameSound(440, 0.12);
+    playGameSound(520, 0.18, "triangle");
+    setTimeout(() => playGameSound(680, 0.12, "sine"), 140);
   }
 
   function showOverlay(title, text, button, action, eyebrow = "SIMULATION UPDATE", icon = "✧") {
