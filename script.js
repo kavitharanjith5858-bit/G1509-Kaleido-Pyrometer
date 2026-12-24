@@ -524,7 +524,9 @@
 
     ctx.restore();
 
-    ctx.fillStyle = selected ? "#f0d59d" : "#aebbc6";
+    ctx.fillStyle = selected ? "#fff0bd" : "#aebbc6";
+    ctx.shadowColor = selected ? "#f2d89e" : "transparent";
+    ctx.shadowBlur = selected ? 8 : 0;
     ctx.font = "10px DM Mono";
     ctx.textAlign = "center";
     ctx.fillText(s.stable ? "LOCKED" : "SHARD 0" + (i + 1), s.x, s.y + 48);
