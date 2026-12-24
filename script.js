@@ -512,7 +512,7 @@
     ctx.globalAlpha = 1;
 
     ctx.strokeStyle = s.stable ? "#d7fff1" : "#f0e5d2";
-    ctx.lineWidth = s.stable ? 3 : 1.5;
+    ctx.lineWidth = selected ? 3.5 : s.stable ? 3 : 1.5;
     ctx.stroke();
 
     ctx.beginPath();
