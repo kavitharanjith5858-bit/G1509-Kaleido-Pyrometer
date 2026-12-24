@@ -316,6 +316,7 @@
     const pct = Math.max(0, Math.min(100, state.heat));
 
     $("heatFill").style.width = pct + "%";
+    $("heatFill").style.transition = "width 0.35s ease, background 0.35s ease";
     $("heatFill").style.background =
       pct > 78 ? "#ff525f" : pct > 58 ? "#f0b45f" : "#76d7c4";
 
