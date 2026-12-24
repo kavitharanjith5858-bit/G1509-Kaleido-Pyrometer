@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -68,7 +67,9 @@
     lost: false,
     last: 0,
     animation: 0,
-    soundEnabled: true
+    soundEnabled: true,
+    animationEnabled: true,
+    paused: false
   };
 
   // AUDIO SYSTEM
@@ -170,10 +171,14 @@
   }
 
   function startLevel(index) {
+    if (index === 1 && !isLevelTwoUnlocked()) return;
+    showScreen("gameScreen");
     state.level = index;
+    state.paused = false;
     cloneLevel(index);
     state.active = true;
     $("overlay").classList.add("hidden");
+    updateLevelSelection();
     playGameSound(520, 0.18, "triangle");
     setTimeout(() => playGameSound(680, 0.12, "sine"), 140);
   }
@@ -189,13 +194,95 @@
   }
 
   function begin() {
+    setupNavigation();
+    showScreen("homeScreen");
+    $("overlay").classList.add("hidden");
+    updateLevelSelection();
+  }
+
+  function showScreen(screenId) {
+    ["homeScreen", "levelScreen", "settingsScreen", "helpScreen", "victoryScreen", "gameScreen"].forEach((id) => {
+      const screen = $(id);
+      if (screen) screen.hidden = id !== screenId;
+    });
+  }
+
+  function isLevelTwoUnlocked() {
+    try {
+      return localStorage.getItem("kaleidoLevel2Unlocked") === "true";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function unlockLevelTwo() {
+    try {
+      localStorage.setItem("kaleidoLevel2Unlocked", "true");
+    } catch (_) {}
+    updateLevelSelection();
+  }
+
+  function updateLevelSelection() {
+    const unlocked = isLevelTwoUnlocked();
+    const button = $("level2Button");
+    const card = $("level2Card");
+    const status = $("level2Status");
+    if (button) button.disabled = !unlocked;
+    if (card) card.classList.toggle("locked", !unlocked);
+    if (status) status.textContent = unlocked ? "UNLOCKED" : "LOCKED · COMPLETE LEVEL 01";
+  }
+
+  function setupNavigation() {
+    $("playButton").addEventListener("click", () => {
+      updateLevelSelection();
+      showScreen("levelScreen");
+    });
+    $("homeSettingsButton").addEventListener("click", () => showScreen("settingsScreen"));
+    $("howToPlayButton").addEventListener("click", () => showScreen("helpScreen"));
+    $("levelHomeButton").addEventListener("click", () => showScreen("homeScreen"));
+    $("settingsBackButton").addEventListener("click", () => showScreen("homeScreen"));
+    $("helpBackButton").addEventListener("click", () => showScreen("homeScreen"));
+    $("level1Button").addEventListener("click", () => startLevel(0));
+    $("level2Button").addEventListener("click", () => startLevel(1));
+    $("gameHomeButton").addEventListener("click", () => {
+      state.active = false;
+      state.paused = false;
+      $("overlay").classList.add("hidden");
+      showScreen("homeScreen");
+    });
+    $("pauseButton").addEventListener("click", pauseGame);
+    $("victoryHomeButton").addEventListener("click", () => showScreen("homeScreen"));
+    $("victoryNextButton").addEventListener("click", () => {
+      if (state.level === 0) startLevel(1);
+      else showScreen("homeScreen");
+    });
+
+    $("soundSetting").checked = state.soundEnabled;
+    $("soundSetting").addEventListener("change", (e) => {
+      state.soundEnabled = e.target.checked;
+      if (state.soundEnabled) playGameSound(650, 0.12);
+    });
+    $("animationSetting").checked = state.animationEnabled;
+    $("animationSetting").addEventListener("change", (e) => {
+      state.animationEnabled = e.target.checked;
+    });
+  }
+
+  function pauseGame() {
+    if (!state.active) return;
+    state.active = false;
+    state.paused = true;
     showOverlay(
-      "Kaleido Pyrometer",
-      "Tune the symmetry-shards to regulate each kiln zone. Keep the fragile cores cool and the rose window in balance.",
-      "BEGIN LEVEL 01  →",
-      () => startLevel(0),
-      "A GLASSWORKS SIMULATION",
-      "✦"
+      "Simulation paused",
+      "Your calibration is on hold. Resume when you are ready.",
+      "RESUME SIMULATION",
+      () => {
+        state.paused = false;
+        state.active = true;
+        $("overlay").classList.add("hidden");
+      },
+      "PAUSE MENU",
+      "Ⅱ"
     );
   }
 
@@ -269,31 +356,26 @@
     const completionTime = Math.floor(state.elapsed);
     const minutes = Math.floor(completionTime / 60);
     const seconds = completionTime % 60;
-
-    $("canvasHint").textContent =
-    `Completed in ${minutes}m ${seconds}s!`;
-
+    $("canvasHint").textContent = `Completed in ${minutes}m ${seconds}s!`;
     playSuccessSound();
 
     if (state.level === 0) {
-      showOverlay(
-        "Calibration complete",
-        "All three kiln zones are stable. The rose window is balanced. The advanced multi-node chamber is now ready.",
-        "ENTER LEVEL 02  →",
-        () => startLevel(1),
-        "LEVEL 01 / STABLE",
-        "✧"
-      );
+      unlockLevelTwo();
+      $("victoryEyebrow").textContent = "LEVEL 01 / CALIBRATION COMPLETE";
+      $("victoryTitle").innerHTML = 'The rose is <span>balanced.</span>';
+      $("victoryText").textContent = `All three kiln zones are stable. Level 02 is now unlocked. Completion time: ${minutes}m ${seconds}s.`;
+      $("victoryMission").textContent = "LEVEL 01";
+      $("victoryStatus").textContent = "LEVEL 02 UNLOCKED";
+      $("victoryNextButton").innerHTML = 'ENTER LEVEL 02 <span>→</span>';
     } else {
-      showOverlay(
-        "Rose window stabilized",
-        "Every kiln zone is regulated and the central walkway remains quiet. You completed both calibration stages.",
-        "PLAY AGAIN  ↻",
-        () => startLevel(0),
-        "MISSION COMPLETE",
-        "✦"
-      );
+      $("victoryEyebrow").textContent = "ALL STAGES / MISSION COMPLETE";
+      $("victoryTitle").innerHTML = 'Thermal balance <span>restored.</span>';
+      $("victoryText").textContent = `Every kiln zone is regulated and the rose window is stable. Both stages are complete. Completion time: ${minutes}m ${seconds}s.`;
+      $("victoryMission").textContent = "BOTH LEVELS";
+      $("victoryStatus").textContent = "ALL STABLE";
+      $("victoryNextButton").innerHTML = 'PLAY AGAIN <span>↻</span>';
     }
+    showScreen("victoryScreen");
   }
 
   function lose(reason) {
@@ -635,14 +717,14 @@
 
     if (state.active) {
       state.elapsed += dt;
-      state.animation += dt;
+      if (state.animationEnabled) state.animation += dt;
 
       const data = LEVELS[state.level];
 
       state.heat += data.rise * dt;
 
       if (state.level === 1) {
-        state.patrol += dt;
+        if (state.animationEnabled) state.patrol += dt;
 
         if (isPatrolSafe()) {
           state.sentryAwake = false;
@@ -746,8 +828,13 @@
     if (e.key.toLowerCase() === "m") {
       toggleSound();
     }
+
+    if (e.key === "Escape" && state.active) {
+      pauseGame();
+    }
   });
 
   begin();
   requestAnimationFrame(tick);
 })();
+
