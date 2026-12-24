@@ -696,6 +696,18 @@
       updateHud();
     }
   }
+  canvas.addEventListener("pointermove", (e) => {
+  const rect = canvas.getBoundingClientRect();
+
+  const x = (e.clientX - rect.left) * canvas.width / rect.width;
+  const y = (e.clientY - rect.top) * canvas.height / rect.height;
+
+  const hovering = state.shards.some(
+    s => Math.hypot(x - s.x, y - s.y) < 39
+  );
+
+  canvas.style.cursor = hovering ? "pointer" : "default";
+  });
 
   canvas.addEventListener("pointerdown", pointerDown);
 
