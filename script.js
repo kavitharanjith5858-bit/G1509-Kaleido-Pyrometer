@@ -338,6 +338,11 @@
       state.level === 1
         ? (state.sentryAwake ? "SENTRIES: ALERT" : "SENTRIES: PATROLLING")
         : "SENTRIES: DORMANT";
+
+    $("heatValue").textContent =
+      pct >= 80 ? Math.round(pct) + "% CRITICAL" :
+      pct >= 60 ? Math.round(pct) + "% WARNING" :
+      Math.round(pct) + "% NORMAL";
   }
 
   function drawBackground() {
