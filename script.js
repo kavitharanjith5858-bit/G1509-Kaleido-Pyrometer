@@ -316,6 +316,8 @@
     const count = state.zones.filter(z => z.stable).length;
 
     $("zoneValue").textContent = `${count} / ${state.zones.length} STABLE`;
+    $("canvasHint").dataset.progress =
+    `${Math.round((count / state.zones.length) * 100)}% COMPLETE`;
 
     $("zoneDots").innerHTML = state.zones
       .map(z => `<i class="${z.stable ? "active" : ""}"></i>`)
