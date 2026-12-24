@@ -710,6 +710,9 @@
   });
 
   canvas.addEventListener("pointerdown", pointerDown);
+  canvas.addEventListener("dblclick", (e) => {
+  pointerDown(e);
+  });
 
   $("rotateLeft").addEventListener("click", () => rotateSelected(-1));
   $("rotateRight").addEventListener("click", () => rotateSelected(1));
