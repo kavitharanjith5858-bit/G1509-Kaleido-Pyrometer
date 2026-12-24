@@ -693,7 +693,7 @@
       state.selected = best;
 
       $("canvasHint").textContent =
-        `Shard 0${best + 1} selected. Rotate with A / D or the controls below.`;
+        `Shard 0${best + 1} selected. Press A / ← to rotate left or D / → to rotate right.`;
 
       playGameSound(360, 0.07);
       updateHud();
