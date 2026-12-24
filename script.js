@@ -198,8 +198,14 @@
   }
 
   function restart() {
+  const confirmed = window.confirm(
+    "Are you sure you want to restart this level?"
+  );
+
+  if (confirmed) {
     startLevel(state.level);
   }
+}
 
   function normalizeAngle(a) {
     return ((a % 360) + 360) % 360;
