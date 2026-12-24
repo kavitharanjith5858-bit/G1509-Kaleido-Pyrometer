@@ -3,71 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
   <title>G1509 — Kaleido Pyrometer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">✦</div>
-        <div><p class="eyebrow">GLASSWORKS / THERMAL DIVISION</p><h1>KALEIDO <span>PYROMETER</span></h1></div>
-      </div>
-      <div class="top-meta"><span class="live-dot"></span> SYSTEM ONLINE <b id="levelTag">LEVEL 01</b></div>
+      <a class="brand" href="#" aria-label="Kaleido Pyrometer home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-copy">
+          <span class="eyebrow">GLASSWORKS / THERMAL DIVISION</span>
+          <span class="brand-name">KALEIDO <b>PYROMETER</b></span>
+        </span>
+      </a>
+      <div class="system-status"><span class="live-dot"></span><span>SYSTEM ONLINE</span><span class="status-divider"></span><span>G1509 / 2D SIMULATION</span></div>
     </header>
 
-    <section class="game-shell">
-      <div class="game-heading">
-        <div><p class="eyebrow" id="stageEyebrow">GUIDED CALIBRATION</p><h2 id="stageTitle">The Quiet Rose</h2></div>
-        <div class="objective">ALIGN THE SHARDS <span>◆</span> STABILIZE EVERY KILN</div>
+    <section class="screen home-screen" id="homeScreen">
+      <div class="hero-copy">
+        <p class="eyebrow">CLASSIFIED RESEARCH PROGRAM · G1509</p>
+        <h1>Balance the light.<br><span>Control the heat.</span></h1>
+        <p class="hero-description">Align the symmetry-shards inside a stained-glass rose window. Stabilize every kiln zone before the fragile cores reach their thermal limit.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="playButton">START SIMULATION <span>↗</span></button>
+          <button class="btn btn-quiet" id="howToPlayButton">HOW TO PLAY</button>
+        </div>
+        <div class="hero-footnote"><span class="live-dot"></span> REACTOR STATUS: STANDBY <span class="footnote-divider">/</span> TWO CALIBRATION STAGES</div>
       </div>
-      <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="1000" height="610" aria-label="Kaleido Pyrometer game area"></canvas>
-        <div class="canvas-hint" id="canvasHint">Select a shard, then rotate it to match its kiln.</div>
-        <div class="overlay" id="overlay">
-          <div class="overlay-card">
-            <div class="overlay-icon" id="overlayIcon">✧</div>
-            <p class="eyebrow" id="overlayEyebrow">A GLASSWORKS SIMULATION</p>
-            <h2 id="overlayTitle">Kaleido Pyrometer</h2>
-            <p id="overlayText">Tune the symmetry-shards to regulate each kiln zone. Keep the fragile cores cool and the rose window in balance.</p>
-            <button id="overlayButton" class="primary-btn">BEGIN CALIBRATION <span>→</span></button>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
+        <div class="rose-core"><span>✦</span></div>
+        <i class="shard shard-a"></i><i class="shard shard-b"></i><i class="shard shard-c"></i><i class="shard shard-d"></i>
+        <span class="art-label label-top">THERMAL ARRAY <b>07-A</b></span>
+        <span class="art-label label-bottom">SYMMETRY / ACTIVE</span>
+      </div>
+      <button class="text-button home-settings" id="homeSettingsButton"><span>⚙</span> SETTINGS</button>
+      <div class="home-index"><span>01 — CALIBRATION</span><span>02 — ADVANCED CHAMBER</span><span>BUILD 1.0.4</span></div>
+    </section>
+
+    <section class="screen sub-screen" id="levelScreen" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">MISSION DIRECTORY / G1509</p><h2>Select a <span>stage</span></h2><p class="section-subtitle">Complete the guided calibration to access the advanced chamber.</p></div>
+        <button class="btn btn-outline" id="levelHomeButton">← HOME</button>
+      </div>
+      <div class="level-grid">
+        <article class="level-card">
+          <div class="card-visual visual-one"><span class="level-number">01</span><div class="mini-rose"><i></i><i></i><i></i></div><span class="visual-caption">STABLE ENVIRONMENT</span></div>
+          <div class="level-card-body"><div class="card-kicker"><span>GUIDED CALIBRATION</span><span class="difficulty easy">EASY</span></div><h3>The Quiet Rose</h3><p>Align three kiln zones and learn the symmetry-shard controls in a calm environment.</p><div class="card-meta"><span>03 KILN ZONES</span><span>NO SENTRIES</span></div><button class="btn btn-primary card-button" id="level1Button">BEGIN LEVEL 01 <span>→</span></button></div>
+        </article>
+        <article class="level-card locked" id="level2Card">
+          <div class="card-visual visual-two"><span class="level-number">02</span><div class="mini-rose mini-rose-four"><i></i><i></i><i></i><i></i></div><span class="visual-caption">UNSTABLE ENVIRONMENT</span><span class="lock-symbol">⌑</span></div>
+          <div class="level-card-body"><div class="card-kicker"><span>ADVANCED MULTI-NODE</span><span class="difficulty medium">MEDIUM</span></div><h3>The Watchful Axis</h3><p>Regulate four kiln zones while the symmetry axis shifts and a sentry patrols the walkway.</p><div class="card-meta"><span>04 KILN ZONES</span><span>MOVING SENTRY</span></div><button class="btn btn-primary card-button" id="level2Button" disabled>LEVEL LOCKED <span>⌑</span></button><p class="lock-status" id="level2Status">LOCKED · COMPLETE LEVEL 01</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen sub-screen" id="settingsScreen" hidden>
+      <div class="section-heading"><div><p class="eyebrow">SYSTEM CONFIGURATION</p><h2>Simulation <span>settings</span></h2><p class="section-subtitle">Adjust feedback and visual motion.</p></div><button class="btn btn-outline" id="settingsBackButton">← HOME</button></div>
+      <div class="settings-panel">
+        <div class="setting-row"><div><b>Sound effects</b><p>Enable interface and calibration audio feedback.</p></div><label class="switch"><input type="checkbox" id="soundSetting" checked><span></span></label></div>
+        <div class="setting-row"><div><b>Motion effects</b><p>Enable the moving sentry and animated visual details.</p></div><label class="switch"><input type="checkbox" id="animationSetting" checked><span></span></label></div>
+        <div class="settings-note"><span>i</span> Your progress unlocking Level 02 is saved in this browser.</div>
+      </div>
+    </section>
+
+    <section class="screen sub-screen" id="helpScreen" hidden>
+      <div class="section-heading"><div><p class="eyebrow">FIELD MANUAL / OPERATOR GUIDE</p><h2>How to <span>calibrate</span></h2><p class="section-subtitle">A quick guide to the symmetry-shard system.</p></div><button class="btn btn-outline" id="helpBackButton">← HOME</button></div>
+      <div class="help-grid">
+        <article class="help-card"><span class="help-icon">01</span><h3>Select a shard</h3><p>Click one of the colored diamond shards in the game area. The selected shard gets a glowing outline.</p></article>
+        <article class="help-card"><span class="help-icon">↶</span><h3>Rotate to align</h3><p>Use A / D, the arrow keys, or the rotate buttons. Each turn rotates the shard by 45 degrees.</p></article>
+        <article class="help-card"><span class="help-icon">◉</span><h3>Watch the heat</h3><p>Every adjustment and the passing time adds heat. Stabilize all kiln zones before the core reaches 100%.</p></article>
+        <article class="help-card"><span class="help-icon">02</span><h3>Advanced stage</h3><p>Level 02 adds a shifting symmetry axis and a moving sentry patrol across the central walkway.</p></article>
+      </div>
+    </section>
+
+
+    <section class="screen victory-screen" id="victoryScreen" hidden>
+      <div class="victory-emblem">✦</div>
+      <p class="eyebrow" id="victoryEyebrow">CALIBRATION COMPLETE</p>
+      <h2 id="victoryTitle">The rose is <span>balanced.</span></h2>
+      <p class="victory-description" id="victoryText">All kiln zones are stable.</p>
+      <div class="victory-stats"><div><span>MISSION</span><b id="victoryMission">LEVEL 01</b></div><div><span>RESULT</span><b>STABLE</b></div><div><span>STATUS</span><b id="victoryStatus">LEVEL 02 UNLOCKED</b></div></div>
+      <div class="victory-actions"><button class="btn btn-primary" id="victoryNextButton">ENTER LEVEL 02 <span>→</span></button><button class="btn btn-quiet" id="victoryHomeButton">BACK TO HOME</button></div>
+    </section>
+
+    <section class="screen gameplay-screen" id="gameScreen" hidden>
+      <div class="game-topline">
+        <div><p class="eyebrow" id="stageEyebrow">GUIDED CALIBRATION</p><h2 id="stageTitle">The Quiet Rose</h2></div>
+        <div class="game-top-actions"><span class="mission-chip" id="levelTag">LEVEL 01</span><button class="btn btn-small btn-outline" id="pauseButton">Ⅱ PAUSE</button><button class="btn btn-small btn-quiet" id="gameHomeButton">HOME ↗</button></div>
+      </div>
+      <div class="game-shell">
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="1000" height="610" aria-label="Kaleido Pyrometer game area"></canvas>
+          <div class="canvas-hint" id="canvasHint">Select a shard, then rotate it to match its kiln.</div>
+          <div class="overlay hidden" id="overlay">
+            <div class="overlay-card"><div class="overlay-icon" id="overlayIcon">✧</div><p class="eyebrow" id="overlayEyebrow">SIMULATION UPDATE</p><h2 id="overlayTitle">Calibration complete</h2><p id="overlayText">All kiln zones are stable.</p><button id="overlayButton" class="btn btn-primary">CONTINUE <span>→</span></button></div>
           </div>
         </div>
+        <div class="hud">
+          <div class="hud-cell heat-cell"><span class="hud-label">CORE TEMPERATURE</span><div class="meter"><div class="meter-fill" id="heatFill"></div></div><strong id="heatValue">24%</strong></div>
+          <div class="hud-cell center-cell"><span class="hud-label">KILN ZONES</span><strong id="zoneValue">0 / 3 STABLE</strong><div class="zone-dots" id="zoneDots"><i></i><i></i><i></i></div></div>
+          <div class="hud-cell right-cell"><span class="hud-label">SYMMETRY AXIS</span><strong id="axisValue">ALIGNED</strong><span class="hud-sub" id="sentryValue">SENTRIES: DORMANT</span></div>
+        </div>
       </div>
-
-      <div class="hud">
-        <div class="hud-cell">
-          <span class="hud-label">CORE TEMPERATURE</span>
-          <div class="meter"><div class="meter-fill" id="heatFill"></div></div>
-          <strong id="heatValue">24%</strong>
-        </div>
-        <div class="hud-cell center-cell">
-          <span class="hud-label">KILN ZONES</span>
-          <strong id="zoneValue">0 / 3 STABLE</strong>
-          <div class="zone-dots" id="zoneDots"><i></i><i></i><i></i></div>
-        </div>
-        <div class="hud-cell right-cell">
-          <span class="hud-label">SYMMETRY AXIS</span>
-          <strong id="axisValue">ALIGNED</strong>
-          <span class="hud-sub" id="sentryValue">SENTRIES: DORMANT</span>
-        </div>
+      <div class="game-bottom">
+        <div class="instructions"><p class="eyebrow">FIELD NOTES</p><h3>Calibration controls</h3><p id="instructionText">Select a shard and rotate it to match the kiln marker.</p></div>
+        <div class="controls"><button id="rotateLeft" class="control-btn" aria-label="Rotate counterclockwise">↶ <span>ROTATE LEFT</span><kbd>A</kbd></button><button id="rotateRight" class="control-btn" aria-label="Rotate clockwise">↷ <span>ROTATE RIGHT</span><kbd>D</kbd></button><button id="restartBtn" class="control-btn muted">↻ <span>RESTART</span></button></div>
       </div>
     </section>
 
-    <section class="lower">
-      <div class="instructions">
-        <p class="eyebrow">FIELD NOTES</p>
-        <h3>How to calibrate</h3>
-        <p id="instructionText">Click a colored shard to select it. Press <b>A</b> or <b>D</b> (or use the rotate buttons) to turn it. Match the shard's bright edge with the matching kiln marker.</p>
-      </div>
-      <div class="controls">
-        <button id="rotateLeft" class="control-btn" aria-label="Rotate counterclockwise">↶ <span>ROTATE LEFT</span></button>
-        <button id="rotateRight" class="control-btn" aria-label="Rotate clockwise">↷ <span>ROTATE RIGHT</span></button>
-        <button id="restartBtn" class="control-btn muted">↻ <span>RESTART</span></button>
-      </div>
-    </section>
-    <footer><span>G1509 / KALEIDO PYROMETER</span><span>STAINED-GLASS ROSE WINDOW • 2D SIMULATION</span><span>BUILD 1.0</span></footer>
+    <footer class="site-footer"><span>G1509 / KALEIDO PYROMETER</span><span>STAINED-GLASS ROSE WINDOW · 2D SIMULATION</span><span>GLASSWORKS RESEARCH</span></footer>
   </main>
   <script src="script.js"></script>
 </body>
 </html>
+
