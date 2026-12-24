@@ -163,7 +163,8 @@
     $("canvasHint").textContent = index === 0
       ? "Select a shard, then rotate it to match its kiln."
       : "Watch the patrol. Adjust carefully.";
-
+    
+    $("canvasHint").title = "A / ← : Rotate Left | D / → : Rotate Right | R : Restart | M : Sound";  
     $("heatValue").textContent = Math.round(state.heat) + "%";
     updateHud();
   }
