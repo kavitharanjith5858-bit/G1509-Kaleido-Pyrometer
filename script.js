@@ -488,7 +488,9 @@
     if (selected) {
       ctx.beginPath();
       ctx.arc(0, 0, 42, 0, Math.PI * 2);
-      ctx.strokeStyle = "#f2d89e";
+      ctx.strokeStyle = "#fff0bd";
+      ctx.shadowColor = "#f2d89e";
+      ctx.shadowBlur = 14;
       ctx.lineWidth = 2;
       ctx.setLineDash([4, 5]);
       ctx.stroke();
